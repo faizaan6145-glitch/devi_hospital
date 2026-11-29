@@ -30,7 +30,6 @@
   const media = $("[data-parallax]", hero);
   const content = $("[data-parallax-content]", hero);
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.DIVI_POINTER = pointer; // read by hero3d.js
   let heroVisible = true;
   let raf = 0;
 
