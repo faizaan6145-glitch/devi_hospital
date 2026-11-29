@@ -251,7 +251,8 @@
   const skin = $("#skin");
   const stack = $("#stack");
   const stepEls = $$(".step", skin);
-  const layerEls = { epi: $(".layer--epi", stack), derm: $(".layer--derm", stack), hypo: $(".layer--hypo", stack) };
+  const stage = $(".skin__stage", skin);
+  const layerEls = { epi: $(".slab--epi", stack), derm: $(".slab--derm", stack), hypo: $(".slab--hypo", stack) };
   const flatSkin = () => reduce || window.innerWidth <= 900;
   let skinTicking = false;
 
@@ -260,11 +261,27 @@
     const key = stepEls[i].dataset.layer;
     Object.entries(layerEls).forEach(([k, el]) => el.classList.toggle("is-on", k === key));
   }
+  // eased --sep: scroll sets a target, a rAF loop glides toward it (no jumps, no blur)
+  let sepNow = 12;
+  let sepTarget = 12;
+  let sepRaf = 0;
+  function sepTick() {
+    sepRaf = 0;
+    const d = sepTarget - sepNow;
+    if (Math.abs(d) < 0.05) sepNow = sepTarget;
+    else { sepNow += d * 0.14; sepRaf = requestAnimationFrame(sepTick); }
+    stage.style.setProperty("--sep", sepNow.toFixed(2) + "px");
+  }
+  function setSep(v, instant) {
+    sepTarget = v;
+    if (instant || reduce) { sepNow = v; stage.style.setProperty("--sep", v + "px"); return; }
+    if (!sepRaf) sepRaf = requestAnimationFrame(sepTick);
+  }
   function updateSkin() {
     skinTicking = false;
     if (flatSkin()) {
       skin.classList.add("is-flat");
-      stack.style.setProperty("--sep", "70px");
+      setSep(70, true);
       return;
     }
     skin.classList.remove("is-flat");
@@ -272,7 +289,7 @@
     const total = skin.offsetHeight - window.innerHeight;
     const p = Math.min(1, Math.max(0, -rect.top / total));
     const eased = 1 - Math.pow(1 - Math.min(1, p * 1.6), 3);
-    stack.style.setProperty("--sep", 12 + eased * 118 + "px");
+    setSep(12 + eased * 118);
     setSkinStep(Math.min(2, Math.floor(p * 3)));
   }
   window.addEventListener("scroll", () => {
@@ -280,6 +297,82 @@
   }, { passive: true });
   window.addEventListener("resize", updateSkin);
   updateSkin();
+
+  // smoothed pointer tilt for a 3D stage (sets --px / --py)
+  function attachTilt(el) {
+    if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      raf = 0;
+      x += (tx - x) * 0.09;
+      y += (ty - y) * 0.09;
+      el.style.setProperty("--px", x.toFixed(4));
+      el.style.setProperty("--py", y.toFixed(4));
+      if (Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005) raf = requestAnimationFrame(step);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      kick();
+    });
+    el.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
+  }
+  attachTilt(stage);
+
+  /* ---------- laser skin repair ---------- */
+  const lz = $("#laser");
+  const lzStage = $("#lz-stage");
+  const lzSteps = $$(".lz__step", lz);
+  const lzPlay = $("#lz-play");
+  const lzProgress = $("#lz-progress");
+  const LZ_MS = 5200;
+  let lzIndex = 0;
+  let lzPlaying = !reduce;
+  let lzTimer = null;
+  let lzVisible = false;
+  lz.style.setProperty("--lz-dur", LZ_MS + "ms");
+
+  function lzRestartBar() {
+    lzProgress.classList.remove("run");
+    void lzProgress.offsetWidth;
+    if (lzPlaying && lzVisible) lzProgress.classList.add("run");
+  }
+  function lzSet(i) {
+    lzIndex = (i + lzSteps.length) % lzSteps.length;
+    lz.dataset.stage = String(lzIndex);
+    lzSteps.forEach((b, n) => {
+      b.classList.toggle("is-active", n === lzIndex);
+      if (n === lzIndex) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    lzSchedule();
+  }
+  function lzSchedule() {
+    clearTimeout(lzTimer);
+    lzRestartBar();
+    if (!lzPlaying || !lzVisible) return;
+    lzTimer = setTimeout(() => lzSet(lzIndex + 1), LZ_MS);
+  }
+  function lzSyncPlay() {
+    lzPlay.setAttribute("aria-pressed", String(lzPlaying));
+    lzPlay.setAttribute("aria-label", lzPlaying ? "Pause animation" : "Play animation");
+    lz.classList.toggle("is-paused", !lzPlaying);
+  }
+  lzSteps.forEach((b, n) => b.addEventListener("click", () => lzSet(n)));
+  lzPlay.addEventListener("click", () => { lzPlaying = !lzPlaying; lzSyncPlay(); lzSchedule(); });
+  $("#lz-book").addEventListener("click", () => { selectEl.value = "Dermatology"; });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      lzVisible = entries[0].isIntersecting;
+      lzSchedule();
+    }, { threshold: 0.3 }).observe(lzStage);
+  } else {
+    lzVisible = true;
+  }
+  lzSyncPlay();
+  lzSet(0);
+  attachTilt(lzStage);
 
   /* ---------- quiz ---------- */
   const qzBody = $("#qz-body");
