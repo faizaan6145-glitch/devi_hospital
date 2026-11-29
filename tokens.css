@@ -1,0 +1,85 @@
+/* DIVI design tokens. Single source for the landing page (the portals will map these later).
+   Do not define --secondary, --muted or --accent here: the portal UI kit gives those names other meanings. */
+
+:root {
+  /* palette from the owner's brief */
+  --warm-white: #FAF9F6;
+  --white: #FFFFFF;
+  --plum-deep: #382039;
+  --plum-muted: #76536F;
+  --blush: #F0E7EB;
+  --warm-grey: #E9E7E4;
+  --charcoal: #252326;
+
+  /* the clinic's own brand colour (the logo). Reserved for the primary action,
+     active states and for "light" inside 3D scenes. Never for large surfaces. */
+  --brand: #AD198F;
+  --brand-deep: #8D347F;
+  --brand-soft: #D18AC1; /* decorative only: fails contrast as text */
+
+  /* roles */
+  --ground: var(--warm-white);      /* the page */
+  --plane: var(--white);            /* anything laid on the page: nav, panels, fields */
+  --tint-plane: var(--blush);       /* a quieter plane, hover fills */
+  --ink: var(--charcoal);           /* body text */
+  --ink-display: var(--plum-deep);  /* headlines */
+  --ink-soft: var(--plum-muted);    /* secondary text, captions, icons (6.2:1 on ground) */
+  --rule: var(--warm-grey);         /* hairlines */
+  --rule-ink: rgba(56, 32, 57, .18);/* a hairline that must read on white */
+  --action: var(--brand);
+  --action-hover: var(--brand-deep);
+  --on-action: #FFFFFF;
+  --status-open: #2F8F62;
+  --status-closed: #B4443C;
+  --error: #A8322A;
+
+  /* the only shadow: for things that float above the page (nav, hero panel, lightbox) */
+  --float: 0 1px 0 rgba(56, 32, 57, .05), 0 28px 56px -32px rgba(56, 32, 57, .32);
+
+  /* type */
+  --display: "Cormorant Garamond", "Noto Serif Telugu", "Noto Serif Devanagari", Georgia, serif;
+  --body: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --k: 1; /* display scale factor: Telugu and Hindi glyphs run larger than Cormorant */
+  --fs-mega: calc(clamp(4.5rem, 13.5vw, 16.25rem) * var(--k));
+  --fs-d1: calc(clamp(3.25rem, 7.6vw, 9.25rem) * var(--k));
+  --fs-d2: calc(clamp(2.5rem, 5.2vw, 6rem) * var(--k));
+  --fs-d3: calc(clamp(1.75rem, 3vw, 3.25rem) * var(--k));
+  --fs-title: clamp(1.375rem, 1.9vw, 1.875rem);
+  --fs-lead: clamp(1.125rem, 1.45vw, 1.4375rem);
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-micro: .78125rem;
+  --lh-display: .98;
+  --lh-tight: 1.1;
+  --lh-body: 1.65;
+  --track-display: -.02em;
+
+  /* space and grid */
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --gap: clamp(16px, 1.6vw, 28px);
+  --maxw: 1760px;
+  --s-xl: clamp(96px, 13vw, 220px);
+  --s-l: clamp(56px, 7vw, 120px);
+  --s-m: clamp(28px, 3.2vw, 56px);
+  --s-s: 16px;
+
+  /* corners: sharp by default. Round is reserved for things that are round objects. */
+  --r-0: 0;
+  --r-s: 2px;
+  --r-m: 6px;
+  --r-full: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: .25s;
+  --t-med: .6s;
+  --t-slow: 1.1s;
+}
+
+:lang(te), :lang(hi) {
+  --k: .64;
+  --lh-display: 1.28;
+  --lh-tight: 1.32;
+  --track-display: 0;
+}

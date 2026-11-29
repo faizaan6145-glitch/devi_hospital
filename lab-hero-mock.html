@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero sculpture lab</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* A plain stand-in for the real hero so every sculpture is judged in the same frame.
+       Do not restyle this frame. Your work goes inside [data-sculpture]. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--ground); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    .mock-nav {
+      position: fixed; z-index: 20; top: 18px; left: var(--gutter); right: var(--gutter); height: 64px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+      background: var(--plane); border: 1px solid var(--rule); border-radius: var(--r-s); box-shadow: var(--float);
+      font: 500 14px/1 var(--body);
+    }
+    .mock-nav img { height: 30px; width: auto; display: block; }
+    .mock-nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; color: var(--ink); }
+    .mock-nav b { font-weight: 600; font-size: 12.5px; letter-spacing: .06em; background: var(--action); color: var(--on-action); padding: 14px 20px; border-radius: var(--r-s); }
+    .mock-hero { position: relative; min-height: max(100svh, 640px); overflow: hidden; isolation: isolate; }
+    .mock-hero__text {
+      position: relative; z-index: 3; width: min(46vw, 760px);
+      padding: clamp(150px, 24vh, 250px) 0 0 var(--gutter);
+    }
+    .mock-hero h1 {
+      margin: 0; font: 300 var(--fs-d1)/var(--lh-display) var(--display);
+      letter-spacing: var(--track-display); color: var(--ink-display);
+    }
+    .mock-hero h1 span { display: block; white-space: nowrap; }
+    .mock-hero p { margin: 30px 0 0; max-width: 30em; font: 400 var(--fs-lead)/1.5 var(--body); color: var(--ink); }
+    .mock-hero__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 38px; }
+    .mock-btn { display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: var(--r-s); font: 500 15px/1 var(--body); text-decoration: none; }
+    .mock-btn--primary { background: var(--action); color: var(--on-action); }
+    .mock-btn--ghost { border: 1px solid var(--rule-ink); color: var(--ink-display); }
+    .mock-panel {
+      position: absolute; z-index: 4; right: var(--gutter); bottom: 44px; width: 250px; padding: 6px 18px;
+      background: var(--plane); border: 1px solid var(--rule); border-radius: var(--r-s); box-shadow: var(--float);
+      font: 400 var(--fs-small)/1 var(--body); color: var(--ink);
+    }
+    .mock-panel li { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--rule); }
+    .mock-panel li:first-child { border-top: 0; }
+    .mock-panel ul { list-style: none; margin: 0; padding: 0; }
+    .mock-panel span { color: var(--ink-soft); }
+    /* the stage the sculpture lives in: right side of the hero, bleeding off the top and right edges */
+    .sculpture { position: absolute; z-index: 1; top: 0; right: 0; width: 58vw; height: 100%; }
+    .mock-after { min-height: 130vh; padding: var(--s-l) var(--gutter); border-top: 1px solid var(--rule); }
+    .mock-after h2 { margin: 0; font: 400 var(--fs-d2)/var(--lh-display) var(--display); color: var(--ink-display); letter-spacing: var(--track-display); max-width: 12em; }
+    @media (max-width: 860px) {
+      .mock-nav ul { display: none; }
+      .mock-nav { top: 10px; height: 56px; padding: 0 14px; }
+      .mock-hero__text { width: auto; padding: 108px var(--gutter) 0; }
+      .mock-hero h1 span { white-space: normal; }
+      .mock-hero { display: flex; flex-direction: column; }
+      .sculpture { position: relative; width: 100%; height: 58svh; min-height: 380px; margin-top: 8px; }
+      .mock-panel { right: var(--gutter); left: var(--gutter); width: auto; bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-nav" aria-hidden="true">
+    <img src="images/site/logo.png" alt="">
+    <ul><li>Home</li><li>About</li><li>Specialities</li><li>Doctors</li><li>Gallery</li><li>Contact</li></ul>
+    <b>BOOK A VISIT</b>
+  </div>
+
+  <header class="mock-hero" id="home">
+    <div class="mock-hero__text">
+      <h1><span>Care that sees</span><span>the whole you.</span></h1>
+      <p>Thoughtful healthcare for your skin, your family and every stage of life.</p>
+      <div class="mock-hero__cta">
+        <a class="mock-btn mock-btn--primary" href="#after">Book an Appointment</a>
+        <a class="mock-btn mock-btn--ghost" href="#after">Explore Our Specialities</a>
+      </div>
+    </div>
+
+    <!-- YOUR SCULPTURE MOUNTS HERE -->
+    <div class="sculpture" data-sculpture aria-hidden="true"></div>
+
+    <div class="mock-panel" aria-hidden="true">
+      <ul>
+        <li>Dermatology <span>Skin, hair, laser</span></li>
+        <li>Women's Health <span>Pregnancy, fertility</span></li>
+        <li>Child Care <span>Newborn to teen</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="mock-after" id="after">
+    <h2>Healthcare is about helping people feel like themselves again.</h2>
+  </section>
+
+  <!-- add your stylesheet and script tags below this line in your copy -->
+</body>
+</html>

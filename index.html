@@ -5,14 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DIVI Speciality Clinics</title>
   <meta name="description" content="Dermatology, cosmetology, gynaecology, fertility and paediatric care in Chanda Nagar, Hyderabad. Open 7 days, 10 AM to 9 PM.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     document.documentElement.classList.add("js");
-    try {
-      var t = localStorage.getItem("divi-theme");
-      if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
-      if (t) document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,10 +29,6 @@
         <button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
         <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
       </div>
-      <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode">
-        <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
-        <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
-      </button>
       <!-- TODO: replace the # links with the clinic's real social profile URLs -->
       <p class="social" aria-label="Social media">
         <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>

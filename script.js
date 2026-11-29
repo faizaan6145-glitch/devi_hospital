@@ -10,20 +10,6 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
   };
 
-  /* ---------- theme ---------- */
-  const themeBtn = $("#theme-toggle");
-  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
-  function syncThemeLabel() {
-    themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
-  }
-  themeBtn.addEventListener("click", () => {
-    const next = isDark() ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    store.set("divi-theme", next);
-    syncThemeLabel();
-  });
-  syncThemeLabel();
-
   /* ---------- hero slider ---------- */
   const hero = $("#home");
   const slides = $$(".slide", hero);
