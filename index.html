@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIVI Speciality Clinics</title>
+  <meta name="description" content="Dermatology, cosmetology, gynaecology, fertility and paediatric care in Chanda Nagar, Hyderabad. Open 7 days, 10 AM to 9 PM.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("divi-theme");
+      if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar__row">
+    <p class="topbar__contact">
+      <a href="tel:+917031199199">+91 70311 99199</a>
+      <a href="mailto:divispecialityclinics@gmail.com">divispecialityclinics@gmail.com</a>
+    </p>
+    <div class="topbar__tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>
+        <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+      <!-- TODO: replace the # links with the clinic's real social profile URLs -->
+      <p class="social" aria-label="Social media">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M21 5.800c-.7.300-1.400.500-2.100.600.800-.500 1.300-1.200 1.600-2.100-.7.400-1.500.700-2.300.900a3.600 3.600 0 0 0-6.100 3.300C8.100 8.300 5.400 6.900 3.700 4.700c-.9 1.600-.4 3.600 1.100 4.700-.6 0-1.100-.2-1.600-.4 0 1.700 1.200 3.200 2.900 3.600-.5.100-1 .2-1.600.1.500 1.400 1.800 2.500 3.400 2.500A7.300 7.300 0 0 1 3 17.200 10.300 10.300 0 0 0 8.600 19c6.800 0 10.600-5.700 10.300-10.900.7-.5 1.400-1.200 2.100-2.300z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg></a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<header class="hero" id="home">
+  <div class="hero__media" data-parallax><img src="images/site/about-1.jpg" alt=""></div>
+  <div class="hero__shade"></div>
+  <div class="hero__blobs" aria-hidden="true"><i></i><i></i></div>
+  <canvas class="hero__3d" id="hero3d" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav__logo" href="#home" aria-label="DIVI Speciality Clinics, home">
+      <img src="images/site/logo.png" alt="DIVI Speciality Clinics" width="111" height="34">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+      <span class="sr-only">Menu</span><i></i><i></i><i></i>
+    </button>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#home" class="is-active" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" data-i18n="nav.about">About Us</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+      <li class="has-sub">
+        <a href="#specialities" data-i18n="nav.services">Services</a>
+        <ul class="sub">
+          <li><a href="#specialities" data-dept="dermatology" data-i18n="sub.derm">Dermatology</a></li>
+          <li><a href="#specialities" data-dept="paediatrics" data-i18n="sub.paed">Paediatrics</a></li>
+          <li><a href="#specialities" data-dept="fertility" data-i18n="sub.fert">Infertility and gynaecology</a></li>
+        </ul>
+      </li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="#appointment" data-i18n="nav.book">Book Appointment</a>
+  </nav>
+
+  <div class="hero__content" data-parallax-content>
+    <div class="hero__slides" aria-live="polite">
+      <div class="slide is-active">
+        <h1 data-i18n="hero1.h">Your Health Is Our Priority</h1>
+        <p data-i18n="hero1.p">Dermatology, gynaecology, fertility and child care in Chanda Nagar, Hyderabad, with experienced doctors and a patient-first approach.</p>
+      </div>
+      <div class="slide" aria-hidden="true">
+        <h1 data-i18n="hero2.h">Healthy Skin and Hair, Treated with Care</h1>
+        <p data-i18n="hero2.p">Acne, pigmentation, hair loss, eczema and more, assessed and treated by our dermatologist and trichologist.</p>
+      </div>
+      <div class="slide" aria-hidden="true">
+        <h1 data-i18n="hero3.h">Care for Mothers, Babies and Children</h1>
+        <p data-i18n="hero3.p">Pregnancy care, fertility treatment, newborn care and immunisation under one roof.</p>
+      </div>
+    </div>
+    <p class="hero__cta">
+      <a class="btn btn--primary btn--lg" href="#appointment" data-magnetic data-i18n="nav.book">Book Appointment</a>
+      <a class="btn btn--glass btn--lg" href="#quiz" data-magnetic data-i18n="quiz.chip">Find your doctor</a>
+    </p>
+    <div class="hero__bars" role="group" aria-label="Choose slide">
+      <button type="button" class="bar is-active" aria-label="Slide 1"><span></span></button>
+      <button type="button" class="bar" aria-label="Slide 2"><span></span></button>
+      <button type="button" class="bar" aria-label="Slide 3"><span></span></button>
+    </div>
+  </div>
+
+  <ul class="hero__badges">
+    <li class="glass"><b>4.9</b><span data-i18n="badge.rating">on Google, 94 reviews</span></li>
+    <li class="glass" id="badge-open"><span class="dot"></span><span id="badge-open-text" data-i18n="badge.hours">Open daily, 10 AM to 9 PM</span></li>
+  </ul>
+</header>
+
+<main>
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <span class="chip" data-i18n="about.chip">Who we are</span>
+      <p class="lead" data-i18n="about.lead">We are a speciality clinic in Chanda Nagar, Hyderabad, committed to safe, compassionate and high-quality care for skin, women's health and children.</p>
+      <div class="about__cta">
+        <button class="btn btn--slant" type="button" id="about-toggle" aria-expanded="false" aria-controls="about-more" data-i18n="btn.more">Read more</button><button class="btn btn--arrow" type="button" id="about-arrow" aria-hidden="true" tabindex="-1">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap about__more" id="about-more" hidden>
+      <div class="about__text">
+        <h2 data-i18n="about.h">About the clinic</h2>
+        <p data-i18n="about.p1">DIVI Speciality Clinics brings dermatology, cosmetology, gynaecology, fertility care and paediatrics together on the first floor of the Anri Prime building in Chanda Nagar.</p>
+        <p data-i18n="about.p2">Dr. Mallikarjun is a dermatologist, cosmetologist, acneologist and trichologist with 11 years of experience. He takes time to understand each patient in depth and treats skin problems with the person in mind, not the bill.</p>
+      </div>
+      <div class="faq">
+        <h2 data-i18n="faq.h">Good to know</h2>
+        <details>
+          <summary data-i18n="faq.q1">Is there an off day?</summary>
+          <p data-i18n="faq.a1">No. The clinic is open 7 days a week, from 10:00 AM to 9:00 PM.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">What is the nearest metro station?</summary>
+          <p data-i18n="faq.a2">Miyapur Metro Station on the Red Line, about 2.9 km from the clinic.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">What is the nearest railway station?</summary>
+          <p data-i18n="faq.a3">Chandanagar railway station, about 0.2 km from the clinic.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo strip -->
+  <div class="strip" aria-hidden="true">
+    <img class="reveal-wipe" src="images/gallery/g5.jpeg" alt="" loading="lazy">
+    <img class="reveal-wipe" src="images/gallery/g7.jpeg" alt="" loading="lazy">
+    <img class="reveal-wipe" src="images/site/about-1.jpg" alt="" loading="lazy">
+  </div>
+
+  <!-- Trusted by -->
+  <section class="trust" aria-label="Trusted by patients">
+    <div class="wrap trust__row">
+      <p class="trust__label" data-i18n="trust.label">Trusted by 15K+ patients across Hyderabad</p>
+      <ul class="trust__marks">
+        <li><a href="https://maps.google.com/?cid=316712552769581768" target="_blank" rel="noopener">Google <span>4.9</span></a></li>
+        <li><a href="https://www.practo.com/hyderabad/clinic/divi-speciality-clinics-chanda-nagar-3" target="_blank" rel="noopener">Practo</a></li>
+        <li><a href="https://wa.me/917031199199" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://calendly.com/divispecialityclinics/dr-mallikarjun" target="_blank" rel="noopener">Calendly</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Key values -->
+  <section class="values" id="values">
+    <div class="wrap">
+      <header class="values__head">
+        <span class="chip" data-i18n="val.chip">Why DIVI</span>
+        <h2 data-i18n="val.h">Specialist care for every member of your family</h2>
+        <p data-i18n="val.p">One clinic, three specialities, doctors who take the time to explain.</p>
+      </header>
+
+      <article class="value reveal">
+        <figure class="value__visual value__visual--a"><img src="images/site/dr-mallikarjun.png" alt="Dr. Mallikarjun" loading="lazy"></figure>
+        <div class="value__text">
+          <h3 data-i18n="val1.h">Skin and hair care that treats the cause</h3>
+          <p data-i18n="val1.p">See a dermatologist and trichologist for acne, pigmentation, eczema, hair loss and cosmetic concerns, with a plan built around you.</p>
+          <a class="btn btn--primary" href="#specialities" data-dept="dermatology" data-i18n="btn.learn">Learn more</a>
+        </div>
+      </article>
+
+      <article class="value value--flip reveal">
+        <figure class="value__visual value__visual--b"><img src="images/site/doc-extra.jpg" alt="Dr. Sritheja at her desk" loading="lazy"></figure>
+        <div class="value__text">
+          <h3 data-i18n="val2.h">Women's health, pregnancy and fertility, in one place</h3>
+          <p data-i18n="val2.p">From PCOD and gynaecology concerns to pregnancy care and fertility treatment, guided by an experienced obstetrician.</p>
+          <a class="btn btn--primary" href="#specialities" data-dept="gynaecology" data-i18n="btn.learn">Learn more</a>
+        </div>
+      </article>
+
+      <article class="value reveal">
+        <figure class="value__visual value__visual--c"><img src="images/site/dr-prathyusha.png" alt="Dr. Ganaboina Prathyusha" loading="lazy"></figure>
+        <div class="value__text">
+          <h3 data-i18n="val3.h">Gentle care for newborns and children</h3>
+          <p data-i18n="val3.p">Immunisation, growth checks, asthma and newborn care from a paediatrician who is comfortable with little ones.</p>
+          <a class="btn btn--primary" href="#specialities" data-dept="paediatrics" data-i18n="btn.learn">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="band">
+    <div class="band__box">
+      <p class="band__text" data-i18n="band.text">Skin, family and child care, booked in a minute.</p>
+      <a class="btn btn--light-on-dark" href="#appointment" data-magnetic data-i18n="band.btn">Book a visit</a>
+    </div>
+  </section>
+
+  <!-- Specialities -->
+  <section class="sect services" id="specialities">
+    <div class="wrap sect__grid services__grid">
+      <span class="chip" data-i18n="svc.chip">Our medical services</span>
+      <p class="lead" data-i18n="svc.lead">Advanced treatments across specialities, delivered with compassion and precision.</p>
+
+      <div class="orbit" id="orbit" role="group" aria-label="Choose a speciality">
+        <div class="orbit__floor" aria-hidden="true"></div>
+        <div class="orbit__disc" id="orbit-disc">
+          <div class="orbit__ring orbit__ring--outer"></div>
+          <div class="orbit__ring orbit__ring--inner"></div>
+          <button class="orb is-active" type="button" data-id="dermatology" style="left:70.4%;top:38.8%" aria-label="Dermatology" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3c3.2 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2.8-7 6-11z"/><path d="M9.500 14.500a2.700 2.700 0 0 0 2.500 2.500"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="paediatrics" style="left:25.2%;top:48.5%" aria-label="Paediatrics" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 12v.01M15 12v.01M9 16c1.700 1.500 4.300 1.500 6 0"/><path d="M12 5c0-1.500 1-2.500 2.500-2.500"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="cosmetology" style="left:53.9%;top:75.7%" aria-label="Cosmetology" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M11 3l1.900 5.600L18.500 10.500l-5.600 1.900L11 18l-1.900-5.600L3.500 10.500l5.600-1.900z"/><path d="M19 15v5M16.500 17.500h5"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="hair" style="left:16.5%;top:13.1%" aria-label="Hair and scalp" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M7 3c-2 4 2 6 0 10s2 7 0 8"/><path d="M12 3c-2 4 2 6 0 10s2 7 0 8"/><path d="M17 3c-2 4 2 6 0 10s2 7 0 8"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="gynaecology" style="left:74.3%;top:7.3%" aria-label="Gynaecology" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.500"/><path d="M12 14.500V21M9 18h6"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="pregnancy" style="left:93.2%;top:71.4%" aria-label="Pregnancy care" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 7.500 2.300C19.500 15.400 12 20 12 20z"/></svg>
+          </button>
+          <button class="orb" type="button" data-id="fertility" style="left:14.6%;top:83.5%" aria-label="Fertility and IVF" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9.500A2 2 0 0 0 6.800 21h10.400a2 2 0 0 0 1.800-2.500L14 9V3"/><path d="M7.500 15h9"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <article class="card" id="card" data-tilt aria-live="polite">
+        <header class="card__head">
+          <svg id="card-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"></svg>
+          <h3 id="card-title">Dermatology</h3>
+        </header>
+        <p id="card-text"></p>
+        <p class="card__doc" id="card-doc"></p>
+        <ul class="tags" id="card-tags" aria-label="Conditions and services"></ul>
+        <p class="card__more"><a id="card-more" target="_blank" rel="noopener" hidden></a></p>
+        <a class="card__go" id="card-go" href="#appointment" aria-label="Book an appointment">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skin explainer (scroll-driven 3D) -->
+  <section class="skin" id="skin">
+    <div class="skin__pin">
+      <div class="wrap skin__grid">
+        <div class="skin__copy">
+          <span class="chip" data-i18n="skin.chip">How skin works</span>
+          <h2 class="skin__title" data-i18n="skin.h">Three layers, one healthy you</h2>
+          <ol class="steps" id="skin-steps">
+            <li class="step is-active" data-layer="epi">
+              <h3 data-i18n="skin.epi.h">Epidermis</h3>
+              <p data-i18n="skin.epi.p">The outer layer. It guards against the outside world, renews itself constantly and holds the cells that give skin its colour.</p>
+              <p class="step__for" data-i18n="skin.epi.f">Often involved in: pigmentation, melasma, vitiligo, fungal infections, dandruff.</p>
+              <a class="step__link" href="#specialities" data-dept="dermatology" data-i18n="skin.link.derm">See dermatology care</a>
+            </li>
+            <li class="step" data-layer="derm">
+              <h3 data-i18n="skin.derm.h">Dermis</h3>
+              <p data-i18n="skin.derm.p">The middle layer. Collagen and elastin keep skin firm. Blood vessels, nerves, oil glands and hair follicles sit here.</p>
+              <p class="step__for" data-i18n="skin.derm.f">Often involved in: acne, hair loss, scars, ageing skin.</p>
+              <a class="step__link" href="#specialities" data-dept="hair" data-i18n="skin.link.hair">See hair and scalp care</a>
+            </li>
+            <li class="step" data-layer="hypo">
+              <h3 data-i18n="skin.hypo.h">Hypodermis</h3>
+              <p data-i18n="skin.hypo.p">The deepest layer. Fat and connective tissue cushion the body, hold warmth and anchor skin to the muscle below.</p>
+              <p class="step__for" data-i18n="skin.hypo.f">Not sure which layer your concern is in? Our doctors will tell you after an exam.</p>
+              <a class="step__link" href="#quiz" data-i18n="skin.link.quiz">Find the right doctor</a>
+            </li>
+          </ol>
+        </div>
+
+        <div class="skin__stage" aria-hidden="true">
+          <div class="stack" id="stack">
+            <div class="layer layer--epi is-on" style="--z:1"><span>Epidermis</span></div>
+            <div class="layer layer--derm" style="--z:0">
+              <span>Dermis</span>
+              <svg viewBox="0 0 320 320" class="layer__art"><g fill="none" stroke-linecap="round"><path d="M70 60v110M160 40v140M250 70v105" stroke="#AD198F" stroke-width="3" opacity=".55"/><circle cx="70" cy="178" r="9" fill="#AD198F" opacity=".35"/><circle cx="160" cy="188" r="11" fill="#AD198F" opacity=".35"/><circle cx="250" cy="182" r="9" fill="#AD198F" opacity=".35"/><path d="M20 250c50-30 90 30 140 0s90-30 140 0" stroke="#D18AC1" stroke-width="3" opacity=".8"/><path d="M20 285c50-30 90 30 140 0s90-30 140 0" stroke="#8D347F" stroke-width="2" opacity=".5"/></g></svg>
+            </div>
+            <div class="layer layer--hypo" style="--z:-1"><span>Hypodermis</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="sect quiz" id="quiz">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="quiz.chip">Find your doctor</span>
+      <p class="lead" data-i18n="quiz.lead">Not sure who to see? Answer three quick questions and we will point you to the right specialist.</p>
+
+      <div class="qz" id="qz" data-tilt>
+        <div class="qz__top">
+          <ol class="qz__dots" id="qz-dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+          <button class="qz__back" id="qz-back" type="button" hidden data-i18n="quiz.back">Back</button>
+        </div>
+        <div class="qz__body" id="qz-body" aria-live="polite"></div>
+        <p class="qz__note" data-i18n="quiz.note">This is a guide, not a diagnosis. For an emergency, go to your nearest hospital.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section class="sect doctors" id="doctors">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="doc.chip">Our doctors</span>
+      <p class="lead" data-i18n="doc.lead">Specialists you can book directly, for your skin, your family and your children.</p>
+
+      <ul class="docs">
+        <li class="doc reveal" data-tilt>
+          <img class="doc__photo doc__photo--wide" src="images/site/doc-extra.jpg" alt="Dr. Sritheja at her desk" loading="lazy">
+          <h3>Dr. Sritheja</h3>
+          <p class="doc__role" data-i18n="doc1.role">Infertility specialist, gynaecologist and obstetrician</p>
+          <p class="doc__meta"><span data-i18n="doc1.q">MBBS, MS (Obstetrics &amp; Gynaecology)</span> &middot; <span data-i18n="doc1.x">10 years' experience</span></p>
+          <div class="doc__btns">
+            <a class="btn btn--primary" href="https://calendly.com/diviwomenandfertility/15" target="_blank" rel="noopener" data-i18n="doc.consult1">Consult Dr. Sritheja</a>
+            <a class="btn btn--light" href="https://divifertility.in/dr-sri-theja-reddy.html" target="_blank" rel="noopener" data-i18n="doc.profile">Profile</a>
+          </div>
+        </li>
+        <li class="doc reveal" data-tilt>
+          <img class="doc__photo" src="images/site/dr-mallikarjun.png" alt="Dr. Mallikarjun" loading="lazy">
+          <h3>Dr. Mallikarjun</h3>
+          <p class="doc__role" data-i18n="doc2.role">Dermatologist, cosmetologist and trichologist</p>
+          <p class="doc__meta"><span>MBBS, DDVL</span> &middot; <span data-i18n="doc2.x">11 years' experience</span></p>
+          <div class="doc__btns">
+            <a class="btn btn--primary" href="https://calendly.com/divispecialityclinics/dr-mallikarjun" target="_blank" rel="noopener" data-i18n="doc.consult2">Consult Dr. Mallikarjun</a>
+            <a class="btn btn--light" href="#results" data-i18n="doc.results">See results</a>
+          </div>
+        </li>
+        <li class="doc reveal" data-tilt>
+          <img class="doc__photo" src="images/site/dr-prathyusha.png" alt="Dr. Ganaboina Prathyusha" loading="lazy">
+          <h3>Dr. Ganaboina Prathyusha</h3>
+          <p class="doc__role" data-i18n="doc3.role">Paediatrician. Special interest in preterm and newborn care, developmental paediatrics, allergy and asthma.</p>
+          <p class="doc__meta"><span>MBBS, DCH (JSS Mysuru), DNB Paediatrics (KIMS Secunderabad)</span> &middot; <span data-i18n="doc3.x">6+ years' experience</span></p>
+          <div class="doc__btns">
+            <a class="btn btn--primary" href="https://calendly.com/divispecialityclinics/dr-ganaboina-prathyusha" target="_blank" rel="noopener" data-i18n="doc.consult3">Consult Dr. Prathyusha</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Results: before / after -->
+  <section class="sect results" id="results">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="res.chip">Real results</span>
+      <p class="lead" data-i18n="res.lead">Drag the handle to compare before and after.</p>
+
+      <div class="ba-wrap">
+        <div class="ba" id="ba" style="--pos:50%">
+          <img class="ba__img ba__img--before" id="ba-before" src="images/results/wart-before.jpg" alt="Before treatment">
+          <img class="ba__img ba__img--after" id="ba-after" src="images/results/wart-after.jpg" alt="After treatment">
+          <span class="ba__tag ba__tag--l" data-i18n="res.before">Before</span>
+          <span class="ba__tag ba__tag--r" data-i18n="res.after">After</span>
+          <button class="ba__handle" id="ba-handle" type="button" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></button>
+        </div>
+        <div class="ba-side">
+          <ul class="ba-list" id="ba-list" role="list">
+            <li><button type="button" class="is-on" data-b="wart-before" data-a="wart-after" data-ar="427 / 590" data-i18n="res.p1">Laser wart removal</button></li>
+            <li><button type="button" data-b="granuloma-before" data-a="granuloma-after" data-ar="450 / 700" data-i18n="res.p2">Laser removal of a pyogenic granuloma</button></li>
+            <li><button type="button" data-b="vascular-before" data-a="vascular-after" data-ar="345 / 556" data-i18n="res.p3">Laser removal of a vascular lesion</button></li>
+            <li><button type="button" data-b="ear-before" data-a="ear-after" data-ar="356 / 480" data-i18n="res.p4">Skin lesion treatment on the ear</button></li>
+          </ul>
+          <p class="ba-note" data-i18n="res.note">Results vary from person to person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="sect gallery" id="gallery">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="gal.chip">Our gallery</span>
+      <p class="lead" data-i18n="gal.lead">Results and moments from the clinic.</p>
+
+      <div class="gallery__box">
+        <div class="tabs" role="tablist" aria-label="Gallery">
+          <button type="button" role="tab" id="tab-skin" aria-controls="grid-skin" aria-selected="true" data-i18n="gal.t1">Skin and hair</button>
+          <button type="button" role="tab" id="tab-baby" aria-controls="grid-baby" aria-selected="false" tabindex="-1" data-i18n="gal.t2">Dr. Sritheja Reddy gallery</button>
+        </div>
+
+        <ul class="grid" id="grid-skin" role="tabpanel" aria-labelledby="tab-skin">
+          <li><button type="button"><img src="images/gallery/g1.jpeg" alt="Before and after: child with vitiligo after seven months of treatment" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g2.jpeg" alt="Before and after: laser wart removal on the face" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g3.jpg" alt="Before and after: treatment of an ear lesion" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g4.jpeg" alt="Before and after: laser removal of a vascular tumour" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g5.jpeg" alt="Vitiligo patches on the neck" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g6.webp" alt="Fungal infection on the thigh" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g7.jpeg" alt="Man checking his hair for hair loss" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/g8.jpeg" alt="Before and after: laser removal of a pyogenic granuloma on the face" loading="lazy"></button></li>
+        </ul>
+
+        <ul class="grid" id="grid-baby" role="tabpanel" aria-labelledby="tab-baby" hidden>
+          <li><button type="button"><img src="images/gallery/s1.jpg" alt="Doctor with a mother and child at the clinic" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s2.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s3.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s4.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s5.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s6.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s7.jpg" alt="Doctor holding a newborn baby" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s8.jpg" alt="Family with the doctor at the clinic" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s9.jpg" alt="Doctor with newborn twins" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s10.jpg" alt="Doctor holding two newborn babies" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s11.jpg" alt="Doctor holding two newborn babies" loading="lazy"></button></li>
+          <li><button type="button"><img src="images/gallery/s12.jpg" alt="Doctor with a family at the clinic reception" loading="lazy"></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="sect reviews" id="reviews">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="rev.chip">Patient testimonials</span>
+      <p class="lead" data-i18n="rev.lead">Rated 4.9 from 94 reviews on Google.</p>
+
+      <ul class="quotes">
+        <li class="quote reveal" data-tilt>
+          <p class="quote__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Best dermatologist in chanda nagar</blockquote>
+          <p class="quote__by">Macharla Sandeep<span data-i18n="rev.g">Google review</span></p>
+        </li>
+        <li class="quote reveal" data-tilt>
+          <p class="quote__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>I had a great experience with Dr theja maam she is so polite and humble and talks with patient politely.</blockquote>
+          <p class="quote__by">Kodakanchi Soumya<span data-i18n="rev.g">Google review</span></p>
+        </li>
+        <li class="quote reveal" data-tilt>
+          <p class="quote__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Wonderful doctor sriteja</blockquote>
+          <p class="quote__by">Partha Sarathi<span data-i18n="rev.g">Google review</span></p>
+        </li>
+      </ul>
+      <p class="reviews__links">
+        <a class="btn btn--primary" href="https://search.google.com/local/writereview?placeid=ChIJfyxY_oaTyzsRyPK8g2MwZQQ" target="_blank" rel="noopener" data-i18n="rev.write">Review us on Google</a>
+        <a class="btn btn--light" href="https://maps.google.com/?cid=316712552769581768" target="_blank" rel="noopener" data-i18n="rev.all">Read all reviews</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Stats and achievements -->
+  <section class="stats" id="stats">
+    <div class="wrap">
+      <h2 class="stats__title" data-i18n="stats.h">What we have achieved</h2>
+      <ul class="stats__row">
+        <li><strong data-count="12" data-suffix="+">12+</strong><span data-i18n="stats.years">Years of experience</span></li>
+        <li><strong data-count="15" data-suffix="K+">15K+</strong><span data-i18n="stats.patients">Happy patients</span></li>
+        <li><strong data-count="2" data-suffix="K+">2K+</strong><span data-i18n="stats.proc">Procedures</span></li>
+        <li><strong data-count="98" data-suffix="%">98%</strong><span data-i18n="stats.success">Success rate</span></li>
+      </ul>
+      <div class="awards">
+        <h3 data-i18n="awards.h">Our achievements</h3>
+        <ul>
+          <li><img src="images/site/award-1.svg" alt="Clinic achievement award" loading="lazy"></li>
+          <li><img src="images/site/award-2.svg" alt="Clinic achievement award" loading="lazy"></li>
+          <li><img src="images/site/award-3.svg" alt="Clinic achievement award" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="sect feedback" id="feedback">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="fb.chip">Your feedback</span>
+      <p class="lead" data-i18n="fb.lead">How was your visit? Rate us and tell us what we could do better.</p>
+
+      <form class="fb" id="fb-form" novalidate>
+        <div class="fb__rate">
+          <p class="fb__label" id="fb-label" data-i18n="fb.rate">Your rating</p>
+          <div id="fb-rating" aria-labelledby="fb-label"></div>
+          <small class="err" id="fb-err"></small>
+        </div>
+        <label><span><span data-i18n="fb.name">Your name</span> <span class="opt" data-i18n="f.opt">(optional)</span></span>
+          <input name="name" type="text" autocomplete="name">
+        </label>
+        <label class="form__wide"><span><span data-i18n="fb.msg">Tell us more</span> <span class="opt" data-i18n="f.opt">(optional)</span></span>
+          <textarea name="message" rows="4"></textarea>
+        </label>
+        <button class="btn btn--primary form__submit" type="submit" data-magnetic data-i18n="fb.send">Send feedback</button>
+        <p class="form__hint" data-i18n="fb.hint">This opens your email app with your feedback ready to send.</p>
+        <p class="fb__thanks" id="fb-thanks" role="status" hidden>
+          <span data-i18n="fb.thanks">Thank you. Your feedback helps us care for you better.</span>
+          <a id="fb-google" class="link" href="https://search.google.com/local/writereview?placeid=ChIJfyxY_oaTyzsRyPK8g2MwZQQ" target="_blank" rel="noopener" hidden data-i18n="fb.google">Share it on Google too</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final">
+    <div class="final__box">
+      <h2 data-i18n="final.h">Why wait to feel better?</h2>
+      <p data-i18n="final.p">We are open every day, 10 AM to 9 PM. Book online, call us or message us on WhatsApp.</p>
+      <p class="final__btns">
+        <a class="btn btn--light-on-dark btn--lg" href="#appointment" data-magnetic data-i18n="nav.book">Book Appointment</a>
+        <a class="btn btn--glass btn--lg" href="tel:+917031199199" data-magnetic data-i18n="ct.call">Call now</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Appointment request -->
+  <section class="sect appt" id="appointment">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="appt.chip">Book appointment</span>
+      <p class="lead" data-i18n="appt.lead">Tell us what you need and we will confirm your slot on WhatsApp. Or pick a time directly with a doctor above.</p>
+
+      <form class="form" id="appt-form" novalidate>
+        <label><span data-i18n="f.name">Full name</span>
+          <input name="name" type="text" autocomplete="name" required>
+          <small class="err" data-for="name"></small>
+        </label>
+        <label><span data-i18n="f.phone">Phone number</span>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" data-i18n-ph="f.phone.ph" required>
+          <small class="err" data-for="phone"></small>
+        </label>
+        <label><span data-i18n="f.spec">Speciality</span>
+          <select name="speciality" id="f-speciality" required>
+            <option value="" data-i18n="f.spec.ph">Choose a speciality</option>
+            <option>Dermatology</option>
+            <option>Cosmetology</option>
+            <option>Hair and scalp</option>
+            <option>Gynaecology</option>
+            <option>Pregnancy care</option>
+            <option>Fertility and IVF</option>
+            <option>Paediatrics</option>
+          </select>
+          <small class="err" data-for="speciality"></small>
+        </label>
+        <label><span data-i18n="f.date">Preferred date</span>
+          <input name="date" id="f-date" type="date" required>
+          <small class="err" data-for="date"></small>
+        </label>
+        <label class="form__wide"><span><span data-i18n="f.note">What brings you in?</span> <span class="opt" data-i18n="f.opt">(optional)</span></span>
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <button class="btn btn--primary form__submit" type="submit" data-magnetic data-i18n="f.send">Send on WhatsApp</button>
+        <p class="form__hint" data-i18n="f.hint">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="sect contact" id="contact">
+    <div class="wrap sect__grid">
+      <span class="chip" data-i18n="ct.chip">Contact us</span>
+      <p class="lead" data-i18n="ct.lead">1st floor, Anri Prime building, behind Gangaram Ratnadeep, Chanda Nagar Main Road, Hyderabad, Telangana 500050.</p>
+
+      <div class="contact__info">
+        <p class="open" id="open-status"><span class="dot"></span><span id="open-text" data-i18n="ct.hours">Open daily, 10:00 AM to 9:00 PM</span></p>
+        <p><a class="link" href="tel:+917031199199">+91 70311 99199</a></p>
+        <p><a class="link" href="mailto:divispecialityclinics@gmail.com">divispecialityclinics@gmail.com</a></p>
+        <p class="contact__btns">
+          <a class="btn btn--primary" href="tel:+917031199199" data-i18n="ct.call">Call now</a>
+          <a class="btn btn--light" href="https://maps.google.com/?cid=316712552769581768" target="_blank" rel="noopener" data-i18n="ct.dir">Get directions</a>
+        </p>
+        <iframe class="map" title="Map showing DIVI Speciality Clinics in Chanda Nagar, Hyderabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=DIVI+Speciality+Clinics+Chanda+Nagar+Hyderabad&amp;output=embed"></iframe>
+      </div>
+
+      <form class="form form--enquiry" id="enquiry-form" novalidate>
+        <h3 data-i18n="ct.msg">Send us a message</h3>
+        <label><span data-i18n="f.first">First name</span>
+          <input name="first" type="text" autocomplete="given-name" required>
+          <small class="err" data-for="first"></small>
+        </label>
+        <label><span data-i18n="f.last">Last name</span>
+          <input name="last" type="text" autocomplete="family-name">
+        </label>
+        <label class="form__wide"><span data-i18n="f.email">Email</span>
+          <input name="email" type="email" autocomplete="email" required>
+          <small class="err" data-for="email"></small>
+        </label>
+        <label class="form__wide"><span data-i18n="f.msg">Message</span>
+          <textarea name="message" rows="4" required></textarea>
+          <small class="err" data-for="message"></small>
+        </label>
+        <button class="btn btn--primary form__submit" type="submit" data-magnetic data-i18n="f.sendmsg">Send message</button>
+        <p class="form__hint" data-i18n="f.hint2">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__about">
+      <img src="images/site/logo.png" alt="DIVI Speciality Clinics" width="140" height="43">
+      <p data-i18n="foot.about">Dermatology, gynaecology, fertility and paediatric care in Chanda Nagar, Hyderabad.</p>
+      <p class="social" aria-label="Social media">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M21 5.800c-.7.300-1.400.500-2.100.600.800-.500 1.300-1.200 1.600-2.100-.7.400-1.500.700-2.300.900a3.600 3.600 0 0 0-6.100 3.300C8.100 8.300 5.400 6.900 3.700 4.700c-.9 1.600-.4 3.600 1.100 4.700-.6 0-1.100-.2-1.600-.4 0 1.700 1.200 3.200 2.900 3.600-.5.100-1 .2-1.600.1.500 1.400 1.800 2.500 3.400 2.500A7.300 7.300 0 0 1 3 17.200 10.300 10.300 0 0 0 8.600 19c6.800 0 10.600-5.700 10.300-10.900.7-.5 1.400-1.200 2.100-2.300z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg></a>
+      </p>
+    </div>
+    <nav class="foot__col" aria-label="Quick links">
+      <h3 data-i18n="foot.links">Quick links</h3>
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About Us</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#specialities" data-i18n="foot.services">Our services</a></li>
+        <li><a href="#doctors" data-i18n="doc.chip">Our doctors</a></li>
+        <li><a href="#contact" data-i18n="foot.contact">Contact Us</a></li>
+        <li><a href="#appointment" data-i18n="nav.book">Book Appointment</a></li>
+      </ul>
+    </nav>
+    <div class="foot__col">
+      <h3 data-i18n="foot.contacth">Contact</h3>
+      <ul>
+        <li><a href="tel:+917031199199">+91 70311 99199</a></li>
+        <li><a href="mailto:divispecialityclinics@gmail.com">divispecialityclinics@gmail.com</a></li>
+        <li data-i18n="foot.addr">1st floor, Anri Prime building, behind Gangaram Ratnadeep, Chanda Nagar Main Road, Hyderabad 500050</li>
+        <li data-i18n="foot.open">Open 7 days, 10:00 AM to 9:00 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>&copy; 2026 DIVI Speciality Clinics</p>
+    <p><a href="#home" data-i18n="foot.top">Back to top</a></p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917031199199?text=Hello%20DIVI%20Speciality%20Clinics" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+  <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__next" type="button" aria-label="Next photo">&#8250;</button>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="peek-rating.js"></script>
+<script src="script.js"></script>
+<script src="fx.js"></script>
+<script src="hero3d.js"></script>
+</body>
+</html>

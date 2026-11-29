@@ -1,0 +1,10 @@
+{
+  "name": "divi-clinics-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DIVI Speciality Clinics static website",
+  "scripts": {
+    "dev": "npx --yes http-server . -p 5173 -c-1 -o",
+    "start": "npm run dev"
+  }
+}
